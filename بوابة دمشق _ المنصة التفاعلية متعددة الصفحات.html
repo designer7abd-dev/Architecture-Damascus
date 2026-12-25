@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>بوابة دمشق | المنصة التفاعلية لإعادة الإعمار</title>
+  <meta name="description" content="منصة تفاعلية متعددة الصفحات لتبسيط بنود البيان الرسمي الصادر عن محافظة دمشق حول مشروع بوابة دمشق لإعادة إعمار جوبر والقابون وشرقي باب شرقي وجزء من حرستا." />
+
+  <!-- الخطوط العربية الفاخرة: Amiri للعناوين الرسمية و Tajawal للنصوص والأرقام -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            amiri: ['Amiri', 'Georgia', 'serif'],
+            tajawal: ['Tajawal', 'Tahoma', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF7F0',
+            parchment: '#F3EDE0',
+            damascus: {
+              950: '#08231C',
+              900: '#0E3A2F',
+              800: '#164D3E',
+              700: '#1F6350',
+              100: '#E6F0EC',
+            },
+            gold: {
+              700: '#8C6B2D',
+              500: '#B8934C',
+              400: '#D4B16A',
+              200: '#EFE2C4',
+              100: '#F9F3E5',
+            },
+            stoneInk: '#232B28',
+            oliveMuted: '#5A6560',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* الأساسيات والخطوط */
+    html {
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF7F0;
+      color: #232B28;
+      overflow-x: hidden;
+      padding-bottom: 76px; /* مساحة لشريط التنقل السفلي على الموبايل */
+    }
+
+    @media (min-width: 768px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    .font-regal {
+      font-family: 'Amiri', Georgia, serif;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* خلفية النجمة الدمشقية الثمانية والأرابيسك (SVG ناعم بنسبة شفافية 0.055) */
+    .damascene-lattice {
+      background-color: #FAF7F0;
+      background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%230E3A2F' stroke-opacity='0.055' stroke-width='1'%3E%3Cpath d='M40 0L51.7 11.7L68.3 11.7L68.3 28.3L80 40L68.3 51.7L68.3 68.3L51.7 68.3L40 80L28.3 68.3L11.7 68.3L11.7 51.7L0 40L11.7 28.3L11.7 11.7L28.3 11.7Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Cpath d='M40 20L60 40L40 60L20 40Z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* شريط الفسيفساء الدمشقي الأخضر والذهبي (مستوحى من شريط البيان الرسمي) */
+    .damascene-mosaic-band {
+      background-color: #0E3A2F;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='24' viewBox='0 0 48 24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4B16A' stroke-opacity='0.38' stroke-width='0.9'%3E%3Cpath d='M0 12L12 0L24 12L12 24Z'/%3E%3Cpath d='M24 12L36 0L48 12L36 24Z'/%3E%3Ccircle cx='12' cy='12' r='3.5'/%3E%3Ccircle cx='36' cy='12' r='3.5'/%3E%3Cpath d='M12 0L24 0L24 24L12 24' stroke-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* لمسة الأبلق الدمشقي الخفيفة */
+    .ablaq-border {
+      background: repeating-linear-gradient(
+        90deg,
+        #0E3A2F 0px,
+        #0E3A2F 18px,
+        #D4B16A 18px,
+        #D4B16A 24px,
+        #FAF7F0 24px,
+        #FAF7F0 42px,
+        #D4B16A 42px,
+        #D4B16A 48px
+      );
+      height: 4px;
+    }
+
+    /* حركة انتقال الصفحات (Multi-Page SPA) */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .page-view.active {
+      display: block;
+      animation: pageReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* وضع المخطط الهندسي Blueprint للمستكشف */
+    .blueprint-mode {
+      background-color: #092536 !important;
+      background-image:
+        linear-gradient(rgba(100, 210, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 210, 255, 0.14) 1px, transparent 1px) !important;
+      background-size: 24px 24px !important;
+    }
+
+    .blueprint-mode .bp-fill {
+      fill: rgba(14, 72, 107, 0.78) !important;
+      stroke: #5CE1E6 !important;
+      stroke-width: 1.5 !important;
+    }
+
+    .blueprint-mode .bp-fill-dark {
+      fill: rgba(7, 42, 66, 0.9) !important;
+      stroke: #38BDF8 !important;
+      stroke-width: 1.4 !important;
+    }
+
+    .blueprint-mode .bp-accent {
+      fill: rgba(56, 189, 248, 0.32) !important;
+      stroke: #BAE6FD !important;
+    }
+
+    /* تفاعل المباني في المستكشف 2.5D */
+    .city-layer {
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    }
+
+    .city-layer:hover {
+      filter: drop-shadow(0 0 12px rgba(212, 177, 106, 0.8));
+      transform: translateY(-4px);
+    }
+
+    .city-layer.active-layer {
+      filter: drop-shadow(0 0 16px rgba(212, 177, 106, 0.98));
+      transform: translateY(-6px);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      70% { transform: scale(1.7); opacity: 0; }
+      100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .hotspot-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2.2s infinite;
+    }
+
+    /* زر المطور الجانبي الطبيعي على الحافة اليسرى */
+    .dev-side-tab {
+      position: fixed;
+      left: 0;
+      top: 52%;
+      transform: translateY(-50%);
+      z-index: 45;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .dev-side-tab:hover {
+      transform: translateY(-50%) translateX(4px);
+    }
+
+    /* إخفاء شريط التمرير مع إبقاء التمرير شغالاً */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .bar-fill {
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="damascene-lattice antialiased selection:bg-gold-500 selection:text-white">
+
+  <!-- ==================== شريط الفسيفساء الدمشقي العلوي ==================== -->
+  <div class="damascene-mosaic-band h-3 w-full border-b border-gold-400/50"></div>
+
+  <!-- ==================== شريط التنقل العلوي الملكي ==================== -->
+  <header class="sticky top-0 z-40 bg-damascus-900/95 backdrop-blur-md border-b border-gold-400/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- الشعار -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-right group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-700 flex items-center justify-center shadow-md border border-gold-200/50 shrink-0">
+            <!-- قوس دمشقي مدبب -->
+            <svg class="w-6 h-6 text-damascus-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 21h16M6 21V11c0-3.5 3-6.5 6-8 3 1.5 6 4.5 6 8v10M10 21v-5a2 2 0 014 0v5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-regal text-white font-bold text-xl leading-none">بوابة دمشق</div>
+            <div class="text-gold-400 text-[11px] font-bold mt-0.5">المنصة التفاعلية لإعادة الإعمار</div>
+          </div>
+        </button>
+
+        <!-- روابط التنقل لسطح المكتب -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs lg:text-sm font-bold">
+          <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl transition text-white/85 hover:bg-white/10 hover:text-gold-400">الرئيسية</button>
+          <button type="button" data-nav="calculator" onclick="navigateTo('calculator')" class="nav-link px-3 py-2 rounded-xl transition text-white/85 hover:bg-white/10 hover:text-gold-400">حاسبة الحقوق</button>
+          <button type="button" data-nav="explorer" onclick="navigateTo('explorer')" class="nav-link px-3 py-2 rounded-xl transition text-white/85 hover:bg-white/10 hover:text-gold-400">المستكشف والمناطق</button>
+          <button type="button" data-nav="options" onclick="navigateTo('options')" class="nav-link px-3 py-2 rounded-xl transition text-white/85 hover:bg-white/10 hover:text-gold-400">الخيارات الأربعة</button>
+          <button type="button" data-nav="alliance" onclick="navigateTo('alliance')" class="nav-link px-3 py-2 rounded-xl transition text-white/85 hover:bg-white/10 hover:text-gold-400">التحالف والضمانات</button>
+          <button type="button" data-nav="objection" onclick="navigateTo('objection')" class="nav-link px-3 py-2 rounded-xl transition text-white/85 hover:bg-white/10 hover:text-gold-400">التساؤلات والاعتراض</button>
+        </nav>
+
+        <!-- زر سريع للحاسبة -->
+        <button type="button" onclick="navigateTo('calculator')" class="inline-flex items-center gap-1.5 bg-gradient-to-l from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-damascus-950 font-extrabold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl shadow transition">
+          <span>احسب حصتك</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== شريط مسار التنقل والرجوع (يظهر في الصفحات الفرعية) ==================== -->
+  <div id="breadcrumbBar" class="hidden bg-parchment/95 border-b border-gold-500/25">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-oliveMuted">
+        <button type="button" onclick="navigateTo('home')" class="text-damascus-800 hover:text-gold-700 transition">الرئيسية</button>
+        <span class="text-gold-500">❖</span>
+        <span id="breadcrumbCurrent" class="text-damascus-900 font-extrabold">حاسبة الحقوق</span>
+      </div>
+      <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-damascus-900 bg-white hover:bg-gold-100 border border-gold-500/35 px-3 py-1.5 rounded-xl transition shadow-sm">
+        <span>العودة للرئيسية</span>
+        <span>←</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== حاوية الصفحات المستقلة (6 صفحات) ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 min-h-[75vh]">
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 1: الرئيسية (#home) -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-view active space-y-10">
+      <!-- البطاقة الافتتاحية المزخرفة -->
+      <div class="relative rounded-3xl overflow-hidden bg-damascus-900 text-white shadow-2xl border border-gold-400/40">
+        <!-- زخرفة قوس دمشقي خفيفة في الخلفية -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(circle at 50% 0%, #D4B16A 0%, transparent 65%);"></div>
+        <div class="damascene-mosaic-band h-2.5 w-full opacity-90"></div>
+
+        <div class="relative px-5 sm:px-10 py-10 sm:py-14 text-center">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-400 text-xs sm:text-sm font-bold mb-5">
+            <span>✦</span>
+            <span>دليل تفاعلي دقيق لبيان محافظة دمشق الرسمي (16 صفحة)</span>
+            <span>✦</span>
+          </div>
+
+          <h1 class="font-regal text-3xl sm:text-4xl lg:text-5xl font-bold leading-snug max-w-4xl mx-auto mb-4">
+            نهضة عمرانية متكاملة في أحياء
+            <span class="text-gold-400">جوبر والقابون وشرقي باب شرقي وجزء من حرستا</span>
+          </h1>
+
+          <p class="font-regal text-xl sm:text-2xl text-gold-200 mb-4">
+            «رؤية حضرية لإعادة الإعمار.. وضمان لحقوق المالكين.. والقرار لهم»
+          </p>
+
+          <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto leading-relaxed mb-8">
+            منصة تفاعلية مستقلة ومقسّمة إلى صفحات واضحة لتسهيل فهم كافة تفاصيل البيان الرسمي، وحساب مساحتك المستحقة بدقة دون طلب أي بيانات شخصية.
+          </p>
+
+          <!-- 4 مؤشرات رئيسية (KPIs) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+            <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-2xl p-4">
+              <div class="text-gold-400 font-black text-2xl sm:text-3xl tabular-nums">26 مليار $</div>
+              <div class="text-xs sm:text-sm text-white/85 font-bold mt-1">الكلفة الإجمالية للمشروع</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-2xl p-4">
+              <div class="text-gold-400 font-black text-2xl sm:text-3xl tabular-nums">8 - 10 سنوات</div>
+              <div class="text-xs sm:text-sm text-white/85 font-bold mt-1">مدة تنفيذ المشروع بالكامل</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-2xl p-4">
+              <div class="text-gold-400 font-black text-2xl sm:text-3xl tabular-nums">300 ألف</div>
+              <div class="text-xs sm:text-sm text-white/85 font-bold mt-1">فرصة عمل بالسنة الثانية</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-sm border border-gold-400/25 rounded-2xl p-4">
+              <div class="text-gold-400 font-black text-2xl sm:text-3xl tabular-nums">30 يوماً</div>
+              <div class="text-xs sm:text-sm text-white/85 font-bold mt-1">مدة حق الاعتراض المكفول</div>
+            </div>
+          </div>
+        </div>
+        <div class="ablaq-border"></div>
+      </div>
+
+      <!-- فاصل دمشقي ذهبي -->
+      <div class="flex items-center justify-center gap-3 text-gold-500 text-sm font-bold">
+        <span class="h-px w-16 sm:w-28 bg-gold-500/40"></span>
+        <span>❖ اختر وجهتك داخل المنصة ❖</span>
+        <span class="h-px w-16 sm:w-28 bg-gold-500/40"></span>
+      </div>
+
+      <!-- شبكة بوابات التنقل الـ 5 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- بوابة 1: حاسبة الحقوق -->
+        <button type="button" onclick="navigateTo('calculator')" class="text-right group bg-white hover:bg-damascus-900 rounded-3xl p-6 border-2 border-gold-500/40 hover:border-gold-400 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-damascus-100 group-hover:bg-gold-500/20 text-2xl flex items-center justify-center transition">📐</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gold-100 text-gold-700 group-hover:bg-gold-400 group-hover:text-damascus-950">الأكثر استخداماً</span>
+            </div>
+            <h2 class="font-regal text-2xl font-bold text-damascus-900 group-hover:text-gold-400 mb-2">حاسبة الحقوق والمساحات</h2>
+            <p class="text-sm text-oliveMuted group-hover:text-white/80 leading-relaxed">
+              أدخل مساحتك ونوع عقارك (من الفئات الـ 8 الرسمية) لتحصل فوراً على حصتك، مجسم معماري حي، ومقارنة مع خيار المقاول.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs font-extrabold text-damascus-800 group-hover:text-gold-400">
+            <span>ادخل إلى الحاسبة التفاعلية</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <!-- بوابة 2: المستكشف المعماري والمناطق -->
+        <button type="button" onclick="navigateTo('explorer')" class="text-right group bg-white hover:bg-damascus-900 rounded-3xl p-6 border border-gold-500/30 hover:border-gold-400 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-damascus-100 group-hover:bg-gold-500/20 text-2xl flex items-center justify-center transition">🏛️</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-parchment text-damascus-800 group-hover:bg-white/15 group-hover:text-gold-400">تفاعلي 2.5D</span>
+            </div>
+            <h2 class="font-regal text-2xl font-bold text-damascus-900 group-hover:text-gold-400 mb-2">المستكشف المعماري والمناطق</h2>
+            <p class="text-sm text-oliveMuted group-hover:text-white/80 leading-relaxed">
+              استكشف المباني وطبقة الأنفاق (28م) بوضعين (معماري وهندسي Blueprint)، وتعرّف على ملفات المناطق الأربع المشمولة.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs font-extrabold text-damascus-800 group-hover:text-gold-400">
+            <span>استكشف المدينة والمناطق</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <!-- بوابة 3: مقارنة الخيارات الأربعة -->
+        <button type="button" onclick="navigateTo('options')" class="text-right group bg-white hover:bg-damascus-900 rounded-3xl p-6 border border-gold-500/30 hover:border-gold-400 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-damascus-100 group-hover:bg-gold-500/20 text-2xl flex items-center justify-center transition">⚖️</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-parchment text-damascus-800 group-hover:bg-white/15 group-hover:text-gold-400">مقارنة شاملة</span>
+            </div>
+            <h2 class="font-regal text-2xl font-bold text-damascus-900 group-hover:text-gold-400 mb-2">مقارنة الخيارات الأربعة</h2>
+            <p class="text-sm text-oliveMuted group-hover:text-white/80 leading-relaxed">
+              اطّلع بوضوح على خيارات الإعمار الأربعة (الحكومة، المخطط التنظيمي، الترميم، التطوير العقاري) والعروض الإضافية الأخرى.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs font-extrabold text-damascus-800 group-hover:text-gold-400">
+            <span>قارن الخيارات بالتفصيل</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <!-- بوابة 4: التحالف والزمن والضمانات -->
+        <button type="button" onclick="navigateTo('alliance')" class="text-right group bg-white hover:bg-damascus-900 rounded-3xl p-6 border border-gold-500/30 hover:border-gold-400 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-damascus-100 group-hover:bg-gold-500/20 text-2xl flex items-center justify-center transition">🤝</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-parchment text-damascus-800 group-hover:bg-white/15 group-hover:text-gold-400">الشركات والعقود</span>
+            </div>
+            <h2 class="font-regal text-2xl font-bold text-damascus-900 group-hover:text-gold-400 mb-2">التحالف والزمن والضمانات</h2>
+            <p class="text-sm text-oliveMuted group-hover:text-white/80 leading-relaxed">
+              تعرّف على الشركات الدولية الثلاث، الجدول الزمني للتسليم، تفاصيل كلفة الـ 26 مليار دولار، ولجان التقدير والتخمين.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs font-extrabold text-damascus-800 group-hover:text-gold-400">
+            <span>استعرض التحالف والضمانات</span>
+            <span>←</span>
+          </div>
+        </button>
+
+        <!-- بوابة 5: التساؤلات وحق الاعتراض -->
+        <button type="button" onclick="navigateTo('objection')" class="text-right group bg-white hover:bg-damascus-900 rounded-3xl p-6 border border-gold-500/30 hover:border-gold-400 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="w-12 h-12 rounded-2xl bg-damascus-100 group-hover:bg-gold-500/20 text-2xl flex items-center justify-center transition">📜</span>
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-gold-100 text-gold-700 group-hover:bg-gold-400 group-hover:text-damascus-950">العرض غير مُلزم</span>
+            </div>
+            <h2 class="font-regal text-2xl font-bold text-damascus-900 group-hover:text-gold-400 mb-2">التساؤلات الحساسة وحق الاعتراض</h2>
+            <p class="text-sm text-oliveMuted group-hover:text-white/80 leading-relaxed">
+              إجابات رسمية صريحة حول حصص الشركات، طلب نصف المساحة، الارتفاعات الطابقية، وآلية الاعتراض خلال شهر ومكتب الاستفسارات والمعرض.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-gold-500/20 flex items-center justify-between text-xs font-extrabold text-damascus-800 group-hover:text-gold-400">
+            <span>اقرأ الإجابات وآلية الاعتراض</span>
+            <span>←</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- المرتكزات الخمسة التفاعلية + المجهود المؤسساتي -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-sm">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <h2 class="font-regal text-2xl sm:text-3xl font-bold text-damascus-900">المرتكزات الخمسة للبيان الرسمي</h2>
+          <p class="text-xs sm:text-sm text-oliveMuted mt-1">اضغط على أي مرتكز لقراءة شرحه الرسمي ومقارنة الخيارات على أساسه:</p>
+        </div>
+
+        <div id="pillarsTabs" class="flex flex-wrap justify-center gap-2 mb-5"></div>
+        <div id="pillarDetailBox" class="p-5 rounded-2xl bg-parchment/80 border border-gold-500/30 text-sm sm:text-base text-damascus-900 leading-relaxed font-medium text-center max-w-3xl mx-auto"></div>
+
+        <!-- المجهود المؤسساتي -->
+        <div class="mt-6 p-5 rounded-2xl bg-damascus-900 text-white flex flex-col md:flex-row items-center justify-between gap-4 border border-gold-400/30">
+          <div class="text-center md:text-right">
+            <div class="text-gold-400 text-xs font-extrabold mb-1">✦ المجهود المؤسساتي لمحافظة دمشق</div>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+              عملت المحافظة خلال <strong>عام كامل</strong> في مداولات استغرقت <strong>مئات الساعات</strong> دون أن يكون للمحافظة <strong>شبر واحد</strong> في هذه المناطق، بل سعت لضمّ وتوظيف <strong>عشرات الهكتارات</strong> من عقارات الجهات العامة في ذات المناطق لزيادة حصص ونسب المالكين.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 2: حاسبة الحقوق (#calculator) -->
+    <!-- ===================================================================== -->
+    <section id="page-calculator" class="page-view space-y-6">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block text-xs font-extrabold text-gold-700 bg-gold-100 border border-gold-400/40 px-3.5 py-1 rounded-full mb-2">حساب فوري دون أي بيانات شخصية</span>
+        <h1 class="font-regal text-3xl sm:text-4xl font-bold text-damascus-900">حاسبة الحقوق والمساحات التفاعلية</h1>
+        <p class="text-sm text-oliveMuted mt-1">اختر فئة عقارك من الفئات الـ 8 الرسمية، وأدخل مساحتك لتظهر حصتك فوراً مع مجسّم معماري حي.</p>
+      </div>
+
+      <!-- اختيار الفئة (8 بطاقات) -->
+      <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3"></div>
+
+      <!-- منطقة الإدخال والنتائج -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- المدخلات -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-gold-500/30 shadow-md space-y-4">
+          <div class="border-b border-parchment pb-3">
+            <h2 id="selectedCatTitle" class="font-regal text-2xl font-bold text-damascus-900"></h2>
+            <p id="selectedCatSub" class="text-xs text-oliveMuted mt-0.5"></p>
+          </div>
+
+          <div id="dynamicInputs" class="space-y-4"></div>
+
+          <div>
+            <div class="text-xs font-bold text-oliveMuted mb-2">أمثلة سريعة للتجربة:</div>
+            <div id="quickPresets" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="categoryOfficialNote" class="p-3.5 rounded-2xl bg-gold-100/80 border border-gold-500/35 text-xs sm:text-sm text-damascus-900 font-semibold leading-relaxed"></div>
+
+          <!-- بطاقة بدل فوات المنفعة (غرامة التأخير) -->
+          <div class="p-4 rounded-2xl bg-damascus-900 text-white border border-gold-400/30">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-gold-400">بدل التأخر بالتسليم (فوات منفعة)</span>
+              <span id="deliveryWindowBadge" class="text-[11px] bg-white/15 px-2.5 py-0.5 rounded-full font-bold"></span>
+            </div>
+            <p class="text-xs text-white/80 leading-relaxed mb-3">
+              تتحمل الشركات عند التأخر <strong>2 دولار أمريكي شهرياً</strong> عن كل م² سكني أو تجاري مستحق (تُدفع بالليرة السورية وفق سعر الصرف الرسمي لمصرف سوريا المركزي بتاريخ الدفع):
+            </p>
+            <div class="flex items-center justify-between bg-white/10 rounded-xl px-3.5 py-2.5">
+              <span class="text-xs font-semibold">تعويضك الشهري عند التأخير:</span>
+              <span id="delayPenaltyValue" class="text-lg font-black text-gold-400 tabular-nums"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- النتائج + المجسم المعماري الحي + المقارنة -->
+        <div class="lg:col-span-7 space-y-5">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-gold-500/30 shadow-md">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-parchment">
+              <h3 class="font-regal text-xl sm:text-2xl font-bold text-damascus-900">حصتك المستحقة (ما لا يقل عن)</h3>
+              <button id="copySummaryBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-extrabold bg-gold-100 hover:bg-gold-200 text-damascus-900 border border-gold-500/40 px-3.5 py-2 rounded-xl transition">
+                <span>📋</span>
+                <span>نسخ ملخص الحسبة للمشاركة</span>
+              </button>
+            </div>
+
+            <!-- صندوق المقارنة التلقائية للأعلى (للمخالفات والعرصة) -->
+            <div id="higherComparisonBox" class="hidden mb-5 p-4 rounded-2xl bg-gold-100/70 border border-gold-500/40">
+              <div class="text-xs font-extrabold text-damascus-900 mb-2">⚖️ قاعدة التعويض بالأعلى بين النسبتين (وفق البيان الرسمي):</div>
+              <div id="higherComparisonContent" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+              <!-- المجسم المعماري الحي 2.5D -->
+              <div class="md:col-span-5 bg-alabaster rounded-2xl p-4 border border-gold-500/25 flex flex-col items-center">
+                <div class="text-xs font-extrabold text-damascus-800 mb-1">المجسّم المعماري الحي</div>
+                <svg viewBox="0 0 240 230" class="w-full max-w-[220px] h-auto" aria-label="مجسم معماري حي">
+                  <polygon points="120,215 215,175 120,135 25,175" fill="#E8E1D1" stroke="#B8934C" stroke-width="1"/>
+                  <!-- الطابق التقني -->
+                  <g id="svgTechLayer" class="transition-all duration-500">
+                    <polygon points="55,165 120,192 120,178 55,151" fill="#374151"/>
+                    <polygon points="185,165 120,192 120,178 185,151" fill="#4B5563"/>
+                    <polygon points="120,124 185,151 120,178 55,151" fill="#6B7280"/>
+                  </g>
+                  <!-- المرآب -->
+                  <g id="svgGarageLayer" class="transition-all duration-500">
+                    <polygon points="55,148 120,175 120,148 55,121" fill="#8C6B2D"/>
+                    <polygon points="185,148 120,175 120,148 185,121" fill="#B8934C"/>
+                    <polygon points="120,94 185,121 120,148 55,121" fill="#D4B16A"/>
+                  </g>
+                  <!-- السكني/التجاري -->
+                  <g id="svgMainLayer" class="transition-all duration-500">
+                    <polygon points="55,118 120,145 120,65 55,38" fill="#0E3A2F"/>
+                    <polygon points="185,118 120,145 120,65 185,38" fill="#164D3E"/>
+                    <polygon points="120,11 185,38 120,65 55,38" fill="#1F6350"/>
+                    <line x1="70" y1="60" x2="108" y2="76" stroke="#D4B16A" stroke-width="2" stroke-opacity="0.75"/>
+                    <line x1="70" y1="80" x2="108" y2="96" stroke="#D4B16A" stroke-width="2" stroke-opacity="0.75"/>
+                    <line x1="70" y1="100" x2="108" y2="116" stroke="#D4B16A" stroke-width="2" stroke-opacity="0.75"/>
+                    <line x1="170" y1="60" x2="132" y2="76" stroke="#D4B16A" stroke-width="2" stroke-opacity="0.75"/>
+                    <line x1="170" y1="80" x2="132" y2="96" stroke="#D4B16A" stroke-width="2" stroke-opacity="0.75"/>
+                    <line x1="170" y1="100" x2="132" y2="116" stroke="#D4B16A" stroke-width="2" stroke-opacity="0.75"/>
+                  </g>
+                  <text id="svgMainLabel" x="120" y="42" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800"></text>
+                </svg>
+                <div class="flex flex-wrap justify-center gap-2 mt-2 text-[11px] font-bold">
+                  <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-damascus-800 inline-block"></i> سكني/تجاري</span>
+                  <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-gold-500 inline-block"></i> مرآب</span>
+                  <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-gray-600 inline-block"></i> تقني</span>
+                </div>
+              </div>
+
+              <!-- الأرقام التفصيلية -->
+              <div class="md:col-span-7 space-y-3">
+                <div class="p-3.5 rounded-2xl bg-damascus-100/75 border border-damascus-700/20 flex items-center justify-between">
+                  <div>
+                    <div id="resMainTitle" class="text-xs sm:text-sm font-extrabold text-damascus-900"></div>
+                    <div class="text-[11px] text-damascus-700 font-semibold">إكساء كامل بجودة عالية وعزل حراري</div>
+                  </div>
+                  <div id="resMainVal" class="text-xl sm:text-2xl font-black text-damascus-900 tabular-nums"></div>
+                </div>
+
+                <div class="p-3.5 rounded-2xl bg-gold-100/85 border border-gold-500/35 flex items-center justify-between">
+                  <div>
+                    <div id="resGarageTitle" class="text-xs sm:text-sm font-extrabold text-damascus-900"></div>
+                    <div class="text-[11px] text-gold-700 font-semibold">يتملكه المالك وله حق التصرف به</div>
+                  </div>
+                  <div id="resGarageVal" class="text-xl sm:text-2xl font-black text-gold-700 tabular-nums"></div>
+                </div>
+
+                <div id="resTechCard" class="p-3.5 rounded-2xl bg-gray-100 border border-gray-200 flex items-center justify-between">
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-gray-800">مساحة من الطابق التقني</div>
+                    <div class="text-[11px] text-gray-600 font-semibold">للوازم الميكانيكية والكهربائية والتدفئة</div>
+                  </div>
+                  <div id="resTechVal" class="text-xl sm:text-2xl font-black text-gray-800 tabular-nums"></div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-damascus-900 text-white flex items-center justify-between shadow-sm border border-gold-400/30">
+                  <div>
+                    <div class="text-xs sm:text-sm font-extrabold text-gold-400">الإجمالي الكلي المستحق (الحد الأدنى)</div>
+                    <div class="text-[11px] text-white/75">قد تزيد النسبة أثناء عمل لجان الجرد النهائي المشتركة</div>
+                  </div>
+                  <div id="resTotalVal" class="text-2xl sm:text-3xl font-black text-white tabular-nums"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة المقارنة مع خيار المقاول -->
+          <div id="contractorCompareCard" class="bg-white rounded-3xl p-5 sm:p-6 border border-gold-500/30 shadow-md">
+            <h4 class="font-regal text-xl font-bold text-damascus-900 mb-1">مقارنة رسمية: عرض الشركات مقابل المقاول (مخطط تنظيمي فقط)</h4>
+            <p id="compareSubtext" class="text-xs text-oliveMuted mb-4 leading-relaxed"></p>
+
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span class="text-damascus-800">عرض تحالف الشركات (إكساء كامل + مرآب + تقني + مدينة متكاملة)</span>
+                  <span id="barCompaniesText" class="text-damascus-900 font-black tabular-nums"></span>
+                </div>
+                <div class="w-full h-4 bg-parchment rounded-full overflow-hidden flex">
+                  <div id="barCompaniesMain" class="bar-fill bg-damascus-800 h-full" style="width: 57%"></div>
+                  <div id="barCompaniesExtra" class="bar-fill bg-gold-500 h-full" style="width: 20%"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+                  <span class="text-rose-800">التنفيذ عبر مقاول فقط (بعد الاقتطاعات الرسمية)</span>
+                  <span id="barContractorText" class="text-rose-700 font-black tabular-nums"></span>
+                </div>
+                <div class="w-full h-4 bg-parchment rounded-full overflow-hidden">
+                  <div id="barContractorFill" class="bar-fill bg-rose-600 h-full" style="width: 45%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="compareDifferenceBadge" class="mt-4 p-3.5 rounded-xl bg-damascus-100/75 text-damascus-900 text-xs font-bold leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 3: المستكشف المعماري والمناطق (#explorer) -->
+    <!-- ===================================================================== -->
+    <section id="page-explorer" class="page-view space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold text-gold-700 bg-gold-100 border border-gold-400/40 px-3 py-1 rounded-full mb-2">استكشاف معماري ومناطقي</span>
+          <h1 class="font-regal text-3xl sm:text-4xl font-bold text-damascus-900">المستكشف المعماري والمناطق الأربع</h1>
+          <p class="text-sm text-oliveMuted mt-1">اضغط على أي مبنى أو طبقة تحت الأرض، أو بدّل بين الوضع المعماري الدمشقي والمخطط الهندسي.</p>
+        </div>
+
+        <div class="inline-flex items-center bg-parchment p-1.5 rounded-2xl border border-gold-500/35 self-start">
+          <button id="btnArchView" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-damascus-900 text-gold-400 shadow transition">الوضع المعماري الدمشقي</button>
+          <button id="btnBlueprintView" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-damascus-900 hover:bg-white/60 transition">المخطط الهندسي (Blueprint)</button>
+        </div>
+      </div>
+
+      <!-- القسم أ: المجسم 2.5D التفاعلي -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div id="cityCanvasWrap" class="lg:col-span-7 rounded-3xl bg-gradient-to-b from-[#EFE9DA] to-[#DFD5BE] border border-gold-500/35 p-4 sm:p-6 flex items-center justify-center min-h-[340px] transition-colors duration-500">
+          <svg viewBox="0 0 680 420" class="w-full h-auto max-h-[430px]" aria-label="المقطع العرضي والمباني التفاعلية">
+            <!-- طبقة تحت الأرض: الأنفاق والبنى التحتية -->
+            <g class="city-layer" data-layer="infra" tabindex="0" role="button">
+              <polygon class="bp-fill-dark" points="40,320 340,405 640,320 640,280 340,365 40,280" fill="#232B28" stroke="#0E3A2F" stroke-width="1.5"/>
+              <path d="M95,326 Q215,365 340,382 T585,326" fill="none" stroke="#D4B16A" stroke-width="3" stroke-dasharray="8 6"/>
+              <circle cx="205" cy="352" r="10" fill="#0E3A2F" stroke="#D4B16A" stroke-width="2"/>
+              <circle cx="340" cy="380" r="12" fill="#0E3A2F" stroke="#D4B16A" stroke-width="2"/>
+              <circle cx="475" cy="352" r="10" fill="#0E3A2F" stroke="#D4B16A" stroke-width="2"/>
+              <text x="340" y="399" text-anchor="middle" fill="#D4B16A" font-size="11" font-weight="800">طبقة الأنفاق (عمق حتى 28م في جوبر) والبنى التحتية</text>
+            </g>
+
+            <!-- سطح الأرض -->
+            <polygon class="bp-fill" points="40,280 340,175 640,280 340,365" fill="#D9D0BD" stroke="#B8934C" stroke-width="1.2"/>
+            <polygon class="bp-accent" points="160,238 460,331 495,321 195,228" fill="#5A6560" opacity="0.8"/>
+
+            <!-- 1. الأبراج السكنية المعزولة حرارياً -->
+            <g class="city-layer active-layer" data-layer="residential" tabindex="0" role="button">
+              <polygon class="bp-fill" points="155,245 215,267 215,120 155,98" fill="#0E3A2F"/>
+              <polygon class="bp-fill-dark" points="275,245 215,267 215,120 275,98" fill="#164D3E"/>
+              <polygon class="bp-accent" points="215,76 275,98 215,120 155,98" fill="#1F6350"/>
+              <line x1="168" y1="125" x2="205" y2="138" stroke="#D4B16A" stroke-width="2.5"/>
+              <line x1="168" y1="152" x2="205" y2="165" stroke="#D4B16A" stroke-width="2.5"/>
+              <line x1="168" y1="179" x2="205" y2="192" stroke="#D4B16A" stroke-width="2.5"/>
+              <line x1="262" y1="125" x2="225" y2="138" stroke="#D4B16A" stroke-width="2.5"/>
+              <line x1="262" y1="152" x2="225" y2="165" stroke="#D4B16A" stroke-width="2.5"/>
+              <circle cx="215" cy="92" r="7" fill="#D4B16A"/>
+              <circle class="hotspot-ring" cx="215" cy="92" r="7" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+            </g>
+
+            <!-- 2. المرائب الطابقية (15م²) -->
+            <g class="city-layer" data-layer="garage" tabindex="0" role="button">
+              <polygon class="bp-accent" points="155,266 215,288 215,267 155,245" fill="#8C6B2D"/>
+              <polygon class="bp-accent" points="275,266 215,288 215,267 275,245" fill="#B8934C"/>
+              <circle cx="215" cy="276" r="6" fill="#FAF7F0" stroke="#0E3A2F" stroke-width="2"/>
+            </g>
+
+            <!-- 3. الطابق التقني (5م²) -->
+            <g class="city-layer" data-layer="tech" tabindex="0" role="button">
+              <polygon class="bp-fill-dark" points="155,280 215,302 215,288 155,266" fill="#374151"/>
+              <polygon class="bp-fill" points="275,280 215,302 215,288 275,266" fill="#4B5563"/>
+              <circle cx="260" cy="278" r="5.5" fill="#D4B16A"/>
+            </g>
+
+            <!-- 4. المرافق والخدمات (مدارس، مشافٍ، مساجد، حدائق) -->
+            <g class="city-layer" data-layer="services" tabindex="0" role="button">
+              <polygon class="bp-accent" points="315,265 405,232 495,265 405,298" fill="#1F6350" opacity="0.9"/>
+              <polygon class="bp-fill" points="365,255 405,270 405,210 365,195" fill="#FAF7F0" stroke="#0E3A2F" stroke-width="1.5"/>
+              <polygon class="bp-fill-dark" points="445,255 405,270 405,210 445,195" fill="#E6F0EC" stroke="#0E3A2F" stroke-width="1.5"/>
+              <!-- قبة دمشقية -->
+              <path d="M385,198 Q405,158 425,198 Z" fill="#B8934C" stroke="#0E3A2F" stroke-width="1.5"/>
+              <circle cx="405" cy="180" r="7" fill="#0E3A2F" stroke="#D4B16A" stroke-width="2"/>
+              <circle class="hotspot-ring" cx="405" cy="180" r="7" fill="none" stroke="#D4B16A" stroke-width="2"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- بطاقة تفاصيل الطبقة المختارة -->
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 sm:p-6 border border-gold-500/30 shadow-md flex flex-col justify-between">
+          <div>
+            <div id="layerPills" class="flex flex-wrap gap-1.5 mb-5"></div>
+            <span id="layerBadge" class="inline-block text-xs font-extrabold text-gold-700 bg-gold-100 px-3 py-1 rounded-full mb-3"></span>
+            <h2 id="layerTitle" class="font-regal text-2xl sm:text-3xl font-bold text-damascus-900 mb-3"></h2>
+            <p id="layerDesc" class="text-sm text-oliveMuted leading-relaxed mb-5"></p>
+            <ul id="layerPoints" class="space-y-2.5 text-xs sm:text-sm font-semibold text-damascus-900"></ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-parchment text-xs text-oliveMuted font-semibold">
+            انقر على أي مبنى أو طبقة في المجسم للتبديل الفوري.
+          </div>
+        </div>
+      </div>
+
+      <!-- القسم ب: ملفات المناطق الأربع المشمولة -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-md">
+        <div class="text-center max-w-3xl mx-auto mb-6">
+          <h2 class="font-regal text-2xl sm:text-3xl font-bold text-damascus-900">ملفات المناطق الأربع المشمولة في الرؤية الموحدة</h2>
+          <p class="text-xs sm:text-sm text-oliveMuted mt-1">
+            دخول الأحياء الأربع مجتمعةً يمثّل رؤية حضرية جديدة للعاصمة من مدخلها الشمالي إلى قلبها النابض دمشق القديمة، وهو ما دفع الشركات لتقديم عرضها وعدم قبول فصل بعضها عن الأخرى.
+          </p>
+        </div>
+
+        <div id="zoneSelectorTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6"></div>
+        <div id="zoneDetailPanel" class="p-5 sm:p-6 rounded-2xl bg-parchment/75 border border-gold-500/30"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 4: مقارنة الخيارات الأربعة (#options) -->
+    <!-- ===================================================================== -->
+    <section id="page-options" class="page-view space-y-6">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block text-xs font-extrabold text-gold-700 bg-gold-100 border border-gold-400/40 px-3 py-1 rounded-full mb-2">شفافية كاملة للواقع</span>
+        <h1 class="font-regal text-3xl sm:text-4xl font-bold text-damascus-900">مقارنة الخيارات الأربعة أمام المالكين</h1>
+        <p class="text-sm text-oliveMuted mt-1">اضغط على كل خيار لاستعراض تفاصيله وأرقامه الرسمية كاملةً دون ازدحام.</p>
+      </div>
+
+      <!-- أزرار الخيارات الأربعة -->
+      <div id="optionTabs" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+      <!-- لوحة تفاصيل الخيار المختار -->
+      <div id="optionDetailCard" class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-gold-500/35 shadow-md"></div>
+
+      <!-- بطاقة العروض الإضافية من شركات أخرى -->
+      <div class="bg-damascus-900 text-white rounded-3xl p-6 sm:p-7 border border-gold-400/35 shadow-lg">
+        <h2 class="font-regal text-2xl font-bold text-gold-400 mb-3">عروض إضافية من شركات أخرى</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-white/85 leading-relaxed">
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <div class="font-extrabold text-gold-400 mb-1">عرض أهالي حي جوبر:</div>
+            قدّم أهالي حي جوبر عرضاً من شركة معروفة لديهم، وبعد الدراسة من قبلها قدّمت <strong>اعتذاراً رسمياً</strong> بعدم قدرتها على تنفيذ وتمويل المشروع.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <div class="font-extrabold text-gold-400 mb-1">عرض أهالي حي القابون:</div>
+            تقدم أهالي حي القابون بعرضٍ آخر لإحدى الشركات، ولكنها لم تبادر في تقديم العرض الفني وضمان الملاءة المالية، ثم <strong>اعتذر الأهالي مؤخراً</strong> عن عدم رغبتهم بهذه الشركة لعدم قدرتها.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 5: التحالف والزمن والضمانات (#alliance) -->
+    <!-- ===================================================================== -->
+    <section id="page-alliance" class="page-view space-y-6">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block text-xs font-extrabold text-gold-700 bg-gold-100 border border-gold-400/40 px-3 py-1 rounded-full mb-2">الشركات والعقود والجدول الزمني</span>
+        <h1 class="font-regal text-3xl sm:text-4xl font-bold text-damascus-900">التحالف الدولي والزمن والضمانات</h1>
+      </div>
+
+      <!-- تبويبات فرعية للصفحة الخامسة -->
+      <div id="allianceSubTabs" class="flex flex-wrap justify-center gap-2"></div>
+
+      <!-- محتوى التبويب الفرعي -->
+      <div id="allianceSubContent" class="bg-white rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-md"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- الصفحة 6: التساؤلات وحق الاعتراض (#objection) -->
+    <!-- ===================================================================== -->
+    <section id="page-objection" class="page-view space-y-8">
+      <div class="text-center max-w-3xl mx-auto">
+        <span class="inline-block text-xs font-extrabold text-gold-700 bg-gold-100 border border-gold-400/40 px-3 py-1 rounded-full mb-2">إجابات رسمية صريحة</span>
+        <h1 class="font-regal text-3xl sm:text-4xl font-bold text-damascus-900">التساؤلات الحساسة وحق الاعتراض</h1>
+      </div>
+
+      <!-- بطاقة القرار وحق الاعتراض البارزة -->
+      <div class="bg-damascus-900 text-white rounded-3xl p-6 sm:p-8 border-2 border-gold-400/60 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-regal text-2xl sm:text-3xl font-bold text-gold-400">العرض غير مُلزم.. والاعتراض حق مكفول</h2>
+          <span class="text-xs font-black bg-gold-400 text-damascus-950 px-3.5 py-1.5 rounded-full">مدة الاعتراض: شهر كامل</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-white/90 leading-relaxed mb-5">
+          <div class="p-4 rounded-2xl bg-white/10">
+            <div class="font-extrabold text-gold-400 mb-1">1. آلية الاعتراض</div>
+            الاعتراض حق مكفول متاح لمدة <strong>شهر</strong> ضمن آلية محددة معلنة على منصة إعادة الإعمار.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10">
+            <div class="font-extrabold text-gold-400 mb-1">2. مكتب الاستفسارات</div>
+            مكتب الاستفسارات في <strong>محافظة دمشق</strong> سيفتتح أبوابه للراغبين بالاستفسار المباشر.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10">
+            <div class="font-extrabold text-gold-400 mb-1">3. زيارة المعرض</div>
+            زيارة المالكين وغيرهم لـ <strong>المعرض المخصص للرؤية الأولية</strong> للمشروع متاحة للجميع.
+          </div>
+        </div>
+        <div class="p-4 rounded-2xl bg-damascus-950/70 border border-gold-400/30 text-xs sm:text-sm text-gold-200 leading-relaxed">
+          <strong>الخاتمة الرسمية لمحافظة دمشق:</strong> تقف المحافظة عند رغبة المالكين في قبول هذا العرض أو رفضه، وتنوّه أنها حال اعتراض الأكثرية — بعد الإعلان عن نتائج الاعتراضات بالأسماء والمساحات — ستمضي إلى الخيار الوحيد المتبقي من الخيارات الأربعة وهو العمل على استصدار المخطط التنظيمي.
+        </div>
+      </div>
+
+      <!-- الأكورديون التفاعلي للتساؤلات -->
+      <div id="faqList" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== التذييل المزخرف ==================== -->
+  <footer class="bg-damascus-900 text-white/80 border-t border-gold-400/35 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center space-y-2">
+      <div class="font-regal text-xl text-gold-400 font-bold">بوابة دمشق | المنصة التفاعلية لإعادة الإعمار</div>
+      <p class="text-xs text-white/70 max-w-2xl mx-auto leading-relaxed">
+        جميع الأرقام والنسب مأخوذة حرفياً من البيان الرسمي الصادر عن محافظة دمشق (16 صفحة) بهدف التوعية وتبسيط الفهم للمالكين دون طلب أي معلومات شخصية.
+      </p>
+    </div>
+    <div class="damascene-mosaic-band h-3 w-full border-t border-gold-400/40"></div>
+  </footer>
+
+  <!-- ==================== شريط التنقل السفلي للموبايل ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-damascus-900/98 backdrop-blur-md border-t border-gold-400/35 px-1 py-1.5 shadow-2xl">
+    <div class="grid grid-cols-6 gap-0.5 text-center">
+      <button type="button" data-mnav="home" onclick="navigateTo('home')" class="mnav-btn flex flex-col items-center py-1 rounded-xl text-white/75">
+        <span class="text-base leading-none">🏠</span>
+        <span class="text-[10px] font-bold mt-1">الرئيسية</span>
+      </button>
+      <button type="button" data-mnav="calculator" onclick="navigateTo('calculator')" class="mnav-btn flex flex-col items-center py-1 rounded-xl text-white/75">
+        <span class="text-base leading-none">📐</span>
+        <span class="text-[10px] font-bold mt-1">الحاسبة</span>
+      </button>
+      <button type="button" data-mnav="explorer" onclick="navigateTo('explorer')" class="mnav-btn flex flex-col items-center py-1 rounded-xl text-white/75">
+        <span class="text-base leading-none">🏛️</span>
+        <span class="text-[10px] font-bold mt-1">المناطق</span>
+      </button>
+      <button type="button" data-mnav="options" onclick="navigateTo('options')" class="mnav-btn flex flex-col items-center py-1 rounded-xl text-white/75">
+        <span class="text-base leading-none">⚖️</span>
+        <span class="text-[10px] font-bold mt-1">الخيارات</span>
+      </button>
+      <button type="button" data-mnav="alliance" onclick="navigateTo('alliance')" class="mnav-btn flex flex-col items-center py-1 rounded-xl text-white/75">
+        <span class="text-base leading-none">🤝</span>
+        <span class="text-[10px] font-bold mt-1">التحالف</span>
+      </button>
+      <button type="button" data-mnav="objection" onclick="navigateTo('objection')" class="mnav-btn flex flex-col items-center py-1 rounded-xl text-white/75">
+        <span class="text-base leading-none">📜</span>
+        <span class="text-[10px] font-bold mt-1">الاعتراض</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== زر المطور الجانبي الطبيعي ==================== -->
+  <button id="devBtn" type="button" class="dev-side-tab flex items-center gap-1.5 bg-damascus-900/95 hover:bg-damascus-800 text-gold-400 border border-l-0 border-gold-400/60 rounded-r-2xl px-3 py-2.5 shadow-xl backdrop-blur-md">
+    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+    </svg>
+    <span class="text-xs font-extrabold text-white">المطور</span>
+  </button>
+
+  <!-- نافذة المطور المزخرفة (عبد الرحمن عبود) -->
+  <div id="devModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-alabaster rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-gold-400/70 relative text-center">
+      <div class="damascene-mosaic-band h-3 w-full"></div>
+      <div class="p-6 relative">
+        <button id="closeDevModal" type="button" aria-label="إغلاق" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-parchment hover:bg-gold-200 flex items-center justify-center text-damascus-900 font-bold transition">✕</button>
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-damascus-900 flex items-center justify-center shadow-lg mb-4 border-2 border-gold-400">
+          <svg class="w-8 h-8 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+        </div>
+        <div class="text-xs font-extrabold text-gold-700 mb-1">❖ مطوّر ومصمّم المنصة التفاعلية ❖</div>
+        <h3 class="font-regal text-3xl font-bold text-damascus-900 mb-3">عبد الرحمن عبود</h3>
+        <p class="text-xs sm:text-sm text-oliveMuted leading-relaxed mb-5">
+          مبادرة تقنية مستقلة لتبسيط وشرح بنود البيان الرسمي الصادر عن محافظة دمشق بشكل تفاعلي ودقيق لخدمة الأهالي، جميع الأرقام والنسب مستندة حرفياً للبيان الرسمي دون أي تعديل.
+        </p>
+        <button id="closeDevModalBtn" type="button" class="w-full py-2.5 rounded-xl bg-damascus-900 hover:bg-damascus-800 text-gold-400 font-extrabold text-sm transition">
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار النسخ (Toast) -->
+  <div id="toastMsg" class="hidden fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-damascus-900 text-gold-400 border border-gold-400/50 px-5 py-2.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-extrabold">
+    ✓ تم نسخ ملخص الحسبة بنجاح! يمكنك لصقه ومشاركته الآن
+  </div>
+
+  <!-- ==================== المنطق البرمجي التفاعلي ==================== -->
+  <script>
+    // تنسيق الأرقام بدقة
+    function fmt(num) {
+      if (isNaN(num) || num < 0) return '0';
+      return Number.isInteger(num)
+        ? num.toLocaleString('en-US')
+        : num.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 2 });
+    }
+
+    // ==================== 1. نظام التنقل متعدد الصفحات (Hash Router) ====================
+    const PAGE_TITLES = {
+      home: 'الرئيسية',
+      calculator: 'حاسبة الحقوق والمساحات',
+      explorer: 'المستكشف المعماري والمناطق',
+      options: 'مقارنة الخيارات الأربعة',
+      alliance: 'التحالف والزمن والضمانات',
+      objection: 'التساؤلات وحق الاعتراض',
+    };
+
+    function navigateTo(pageId, pushHash = true) {
+      const target = PAGE_TITLES[pageId] ? pageId : 'home';
+
+      // إخفاء جميع الصفحات وإظهار الصفحة المطلوبة فقط
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('active', sec.id === `page-${target}`);
+      });
+
+      // تحديث شريط المسار (Breadcrumb)
+      const bcBar = document.getElementById('breadcrumbBar');
+      if (target === 'home') {
+        bcBar.classList.add('hidden');
+      } else {
+        bcBar.classList.remove('hidden');
+        document.getElementById('breadcrumbCurrent').textContent = PAGE_TITLES[target];
+      }
+
+      // تمييز الرابط النشط (سطح المكتب)
+      document.querySelectorAll('.nav-link').forEach((btn) => {
+        const active = btn.dataset.nav === target;
+        btn.classList.toggle('bg-white/15', active);
+        btn.classList.toggle('text-gold-400', active);
+      });
+
+      // تمييز الرابط النشط (الموبايل)
+      document.querySelectorAll('.mnav-btn').forEach((btn) => {
+        const active = btn.dataset.mnav === target;
+        btn.classList.toggle('text-gold-400', active);
+        btn.classList.toggle('bg-white/10', active);
+        btn.classList.toggle('text-white/75', !active);
+      });
+
+      if (pushHash && window.location.hash !== `#${target}`) {
+        window.location.hash = `#${target}`;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hashPage = window.location.hash.replace('#', '') || 'home';
+      navigateTo(hashPage, false);
+    });
+
+    // ==================== 2. المرتكزات الخمسة (الصفحة الرئيسية) ====================
+    const PILLARS = [
+      { id: 'a', label: 'أ. الزمن', text: 'التخفيف ما أمكن من مدة العودة، لأن الوقت الأطول هو الأكثر كلفةً على المالكين والمهجّرين.' },
+      { id: 'b', label: 'ب. التمكّن من الحقوق ونفاذها', text: 'تجاوز العوائق القانونية والمالية (كعدم القدرة على دفع كلفة البنى التحتية، أو وجود ورثة لمالك متوفى، أو مالك مفقود، أو غياب البعض بسبب السفر وانعدام الوكيل).' },
+      { id: 'c', label: 'ج. القدرة وتحمّل التكاليف', text: 'المقارنة الواقعية بين قدرة الدولة على إعادة الإعمار، أو قدرة المالكين، أو قدرة شركات التطوير من القطاع الخاص، لاختيار الأقدر على الإنجاز أو الجمع بينهم.' },
+      { id: 'd', label: 'د. الخدمات الأساسية مع الإعمار', text: 'لا استقرار لعائد بلا مدرسة لأبنائه أو مشفى لمرضاه؛ فقيام الخدمات (دور رعاية صحية، مدارس، حدائق، دور عبادة، بنى تحتية وفوقية متكاملة) يؤمّن الاستقرار.' },
+      { id: 'e', label: 'هـ. الحفاظ على النسيج الاجتماعي', text: 'الحفاظ على أماكن توزع الأهالي وبالعودة الأسرع ما أمكن، حيث تؤثر جميع المرتكزات السابقة مباشرةً على هذا العامل.' },
+    ];
+
+    function renderPillars(activeId = 'a') {
+      const tabs = document.getElementById('pillarsTabs');
+      tabs.innerHTML = PILLARS.map((p) => `
+        <button type="button" onclick="renderPillars('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border transition ${
+          p.id === activeId ? 'bg-damascus-900 text-gold-400 border-damascus-900 shadow' : 'bg-alabaster text-damascus-900 border-gold-500/30 hover:bg-gold-100'
+        }">${p.label}</button>
+      `).join('');
+      const current = PILLARS.find((p) => p.id === activeId);
+      document.getElementById('pillarDetailBox').textContent = current.text;
+    }
+
+    // ==================== 3. حاسبة الحقوق (الصفحة الثانية) ====================
+    const CATEGORIES = [
+      { id: 'residential', icon: '🏢', shortName: 'سكني منظّم', title: 'العقارات السكنية المنظّمة', sub: 'عن كل 100م² -> ما لا يقل عن 77م² إكساء كامل وعزل حراري', note: '57م² سكني إكساء كامل بجودة عالية مع عزل حراري + 15م² مرآب طابقي يتملكه المالك له حق التصرف به + 5م² طابق تقني.', delivery: 'نهاية السنة 3 - 5', presets: [100, 150, 200, 300] },
+      { id: 'commercial', icon: '🏬', shortName: 'عقار تجاري', title: 'العقارات التجارية المنظّمة', sub: 'تعامل بنفس نسب العقارات السكنية المنظّمة (ما لا يقل عن 77%)', note: '57% تجاري إكساء كامل + 15% مرآب طابقي + 5% طابق تقني. ينتهي تسليم التجاري حتى نهاية السنة الثامنة.', delivery: 'حتى نهاية السنة 8', presets: [50, 100, 200, 500] },
+      { id: 'agricultural', icon: '🌿', shortName: 'أرض زراعية', title: 'العقارات الزراعية', sub: 'تعامل بنفس نسب السكني المنظم (مثال 1000م² -> 770م²)', note: '57% سكني إكساء على المفتاح بجودة عالية وعزل حراري + 15% مرائب للمركبات له حق التصرف بها + 5% طابق تقني.', delivery: 'نهاية السنة 3 - 5', presets: [500, 1000, 2000, 4000] },
+      { id: 'qaboun_ind', icon: '🏭', shortName: 'القابون الصناعي', title: 'عقارات القابون الصناعي (أسهم تنظيمية)', sub: 'عن كل 100م² منظم -> ما لا يقل عن 77م² (تجاري أو سكني حسب الرغبة)', note: 'يتم التعويض بناءً على الأسهم التنظيمية من المخطط التنظيمي السابق مع حرية اختيار المالك بين التجاري أو السكني.', delivery: 'حسب الاختيار', presets: [100, 250, 500, 1000] },
+      { id: 'bab_sharqi', icon: '🏛️', shortName: 'شرقي باب شرقي', title: 'عقارات شرقي باب شرقي (أمتار طابقية)', sub: 'عن كل 100م² منظم من التنظيم السابق -> ما لا يقل عن 77م² سكني', note: 'يتم التعويض بناءً على الأمتار الطابقية الناتجة عن المخطط التنظيمي السابق (57% سكني + 15% مرآب + 5% تقني).', delivery: 'نهاية السنة 3 - 5', presets: [100, 150, 250, 400] },
+      { id: 'violation', icon: '🧱', shortName: 'عقار مخالف', title: 'العقارات المخالفة (حي تشرين وجوبر والقابون)', sub: '38% عن كل طابق مخالف مهما تعددت، وتُقارن مع الزراعي بالأعلى', note: '28% سكني إكساء كامل بسوية جيدة وعزل حراري + 7.5% مصف سيارة + 2.5% خدمات فنية لكل طابق، وتُقارن مع نسبة الأرض الزراعية ويُعوّض بالأعلى.', delivery: 'نهاية السنة 3 - 5', presets: [80, 100, 120, 150] },
+      { id: 'harasta', icon: '🛣️', shortName: 'شريط حرستا', title: 'الجزء المشمول من حرستا (شريط 400م)', sub: 'يعامل كنسب الزراعي (77%) + ضمّه إدارياً لمدينة دمشق', note: 'الشريط الغربي المحاذي للأتوستراد الدولي من عقدة ضاحية حرستا حتى عقدة البانوراما بعرض ~400م، ويُضم لمدينة دمشق حال تنفيذ المشروع.', delivery: 'نهاية السنة 3 - 5', presets: [500, 1000, 2000, 3000] },
+      { id: 'arasa', icon: '📐', shortName: 'عَرَصة ضمن التنظيم', title: 'عَرَصة معدّة للبناء (لم تُنفذ وفق الوجائب)', sub: 'ما لا يقل عن 38% وفق ضابطة البناء، وتُقارن مع الزراعي بالأعلى', note: '28% سكني إكساء كامل بسوية جيدة وعزل حراري + 10% مصف سيارة وخدمات فنية، وتُقارن مع احتسابها أرضاً زراعية ويُعوّض بالأعلى.', delivery: 'نهاية السنة 3 - 5', presets: [200, 400, 600, 1000] },
+    ];
+
+    const calcState = { catId: 'residential', area: 100, floors: 2, agriCompareArea: 0, qabounChoice: 'سكني', lastSummaryText: '' };
+
+    function renderCategoryGrid() {
+      const grid = document.getElementById('categoryGrid');
+      grid.innerHTML = CATEGORIES.map((c) => `
+        <button type="button" onclick="selectCategory('${c.id}')" class="text-right p-3 rounded-2xl border transition flex items-center gap-2 ${
+          c.id === calcState.catId ? 'bg-damascus-900 text-white border-damascus-900 shadow-md ring-2 ring-gold-400' : 'bg-white text-damascus-900 border-gold-500/25 hover:border-gold-500 hover:bg-gold-100/40'
+        }">
+          <span class="text-xl shrink-0">${c.icon}</span>
+          <span class="text-xs sm:text-sm font-extrabold leading-tight">${c.shortName}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectCategory(id) {
+      calcState.catId = id;
+      if (id === 'agricultural' || id === 'harasta') calcState.area = 1000;
+      else if (id === 'arasa') { calcState.area = 400; calcState.agriCompareArea = 200; }
+      else if (id === 'violation') { calcState.area = 100; calcState.floors = 2; calcState.agriCompareArea = 100; }
+      else calcState.area = 100;
+      renderCategoryGrid();
+      renderCalcInputs();
+      calculateAndRender();
+    }
+
+    function renderCalcInputs() {
+      const cat = CATEGORIES.find((c) => c.id === calcState.catId);
+      document.getElementById('selectedCatTitle').textContent = cat.title;
+      document.getElementById('selectedCatSub').textContent = cat.sub;
+      document.getElementById('categoryOfficialNote').textContent = cat.note;
+
+      const wrap = document.getElementById('dynamicInputs');
+      let html = '';
+
+      if (calcState.catId === 'violation') {
+        html = `
+          <div>
+            <label class="block text-xs sm:text-sm font-extrabold text-damascus-900 mb-1">مساحة الطابق المخالف (م²)</label>
+            <input id="inpArea" type="number" min="0" step="any" value="${calcState.area}" class="w-full rounded-xl border border-gold-500/40 bg-alabaster px-4 py-2.5 text-base font-extrabold text-damascus-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs sm:text-sm font-extrabold text-damascus-900 mb-1">عدد الطوابق (تُحسب مهما تعددت)</label>
+            <input id="inpFloors" type="number" min="1" max="30" step="1" value="${calcState.floors}" class="w-full rounded-xl border border-gold-500/40 bg-alabaster px-4 py-2.5 text-base font-extrabold text-damascus-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs sm:text-sm font-extrabold text-damascus-900 mb-1">مساحة العقار الزراعي المشاد عليه المخالفة (اختياري للمقارنة)</label>
+            <input id="inpAgriCompare" type="number" min="0" step="any" value="${calcState.agriCompareArea}" class="w-full rounded-xl border border-gold-500/40 bg-alabaster px-4 py-2.5 text-base font-extrabold text-damascus-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+        `;
+      } else if (calcState.catId === 'arasa') {
+        html = `
+          <div>
+            <label class="block text-xs sm:text-sm font-extrabold text-damascus-900 mb-1">المساحة المعمول بها وفق ضابطة البناء (م²)</label>
+            <input id="inpArea" type="number" min="0" step="any" value="${calcState.area}" class="w-full rounded-xl border border-gold-500/40 bg-alabaster px-4 py-2.5 text-base font-extrabold text-damascus-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+          <div>
+            <label class="block text-xs sm:text-sm font-extrabold text-damascus-900 mb-1">مساحة الأرض كأرض زراعية (اختياري للمقارنة بالأعلى)</label>
+            <input id="inpAgriCompare" type="number" min="0" step="any" value="${calcState.agriCompareArea}" class="w-full rounded-xl border border-gold-500/40 bg-alabaster px-4 py-2.5 text-base font-extrabold text-damascus-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+        `;
+      } else {
+        const labels = {
+          residential: 'مساحة عقارك السكني المنظّم (م²)',
+          commercial: 'مساحة عقارك التجاري المنظّم (م²)',
+          agricultural: 'مساحة أرضك الزراعية (م²)',
+          qaboun_ind: 'مساحة أسهمك التنظيمية في القابون الصناعي (م²)',
+          bab_sharqi: 'مساحة أمتارك الطابقية في شرقي باب شرقي (م²)',
+          harasta: 'مساحة عقارك في شريط حرستا الغربي (م²)',
+        };
+        html = `
+          <div>
+            <label class="block text-xs sm:text-sm font-extrabold text-damascus-900 mb-1">${labels[calcState.catId]}</label>
+            <input id="inpArea" type="number" min="0" step="any" value="${calcState.area}" class="w-full rounded-xl border border-gold-500/40 bg-alabaster px-4 py-3 text-lg font-black text-damascus-900 focus:outline-none focus:ring-2 focus:ring-gold-500" />
+          </div>
+        `;
+        if (calcState.catId === 'qaboun_ind') {
+          html += `
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setQabounChoice('سكني')" class="py-2.5 rounded-xl font-extrabold text-xs sm:text-sm border transition ${calcState.qabounChoice === 'سكني' ? 'bg-damascus-900 text-gold-400 border-damascus-900' : 'bg-alabaster text-damascus-900 border-gold-500/30'}">سكني (3 - 5 سنوات)</button>
+              <button type="button" onclick="setQabounChoice('تجاري')" class="py-2.5 rounded-xl font-extrabold text-xs sm:text-sm border transition ${calcState.qabounChoice === 'تجاري' ? 'bg-damascus-900 text-gold-400 border-damascus-900' : 'bg-alabaster text-damascus-900 border-gold-500/30'}">تجاري (حتى 8 سنوات)</button>
+            </div>
+          `;
+        }
+      }
+
+      wrap.innerHTML = html;
+
+      document.getElementById('inpArea')?.addEventListener('input', (e) => { calcState.area = Math.max(0, parseFloat(e.target.value) || 0); calculateAndRender(); });
+      document.getElementById('inpFloors')?.addEventListener('input', (e) => { calcState.floors = Math.max(1, parseInt(e.target.value, 10) || 1); calculateAndRender(); });
+      document.getElementById('inpAgriCompare')?.addEventListener('input', (e) => { calcState.agriCompareArea = Math.max(0, parseFloat(e.target.value) || 0); calculateAndRender(); });
+
+      document.getElementById('quickPresets').innerHTML = cat.presets.map((v) => `
+        <button type="button" onclick="applyPreset(${v})" class="px-3 py-1.5 rounded-xl bg-parchment hover:bg-gold-200 border border-gold-500/30 text-xs font-extrabold text-damascus-900 transition">${fmt(v)} م²</button>
+      `).join('');
+    }
+
+    function setQabounChoice(choice) {
+      calcState.qabounChoice = choice;
+      renderCalcInputs();
+      calculateAndRender();
+    }
+
+    function applyPreset(val) {
+      calcState.area = val;
+      const inp = document.getElementById('inpArea');
+      if (inp) inp.value = val;
+      calculateAndRender();
+    }
+
+    function calculateAndRender() {
+      const cat = CATEGORIES.find((c) => c.id === calcState.catId);
+      let mainArea = 0, garageArea = 0, techArea = 0, totalArea = 0;
+      let mainLabel = 'مساحة سكنية (إكساء كامل وعزل حراري)';
+      let garageLabel = 'مرآب طابقي للمركبات';
+      let showTechCard = true;
+      let deliveryText = cat.delivery;
+
+      const higherBox = document.getElementById('higherComparisonBox');
+      const higherContent = document.getElementById('higherComparisonContent');
+      higherBox.classList.add('hidden');
+
+      if (calcState.catId === 'violation') {
+        const totV = calcState.area * calcState.floors;
+        const vM = totV * 0.28, vG = totV * 0.075, vT = totV * 0.025, vTot = vM + vG + vT;
+        const aM = calcState.agriCompareArea * 0.57, aG = calcState.agriCompareArea * 0.15, aT = calcState.agriCompareArea * 0.05, aTot = aM + aG + aT;
+        const useAgri = calcState.agriCompareArea > 0 && aTot > vTot;
+
+        if (calcState.agriCompareArea > 0) {
+          higherBox.classList.remove('hidden');
+          higherContent.innerHTML = `
+            <div class="p-3 rounded-xl border ${!useAgri ? 'bg-white border-gold-500 shadow-sm' : 'bg-white/60 border-gray-200'}">
+              <div class="font-extrabold text-damascus-900">1) احتساب المخالفة (${calcState.floors} طوابق)</div>
+              <div class="text-base font-black text-damascus-800 mt-1">${fmt(vTot)} م² إجمالي</div>
+              ${!useAgri ? '<span class="inline-block mt-1 text-[10px] font-black bg-gold-400 text-damascus-950 px-2 py-0.5 rounded-full">✓ الأعلى - يُعتمد لصالحك</span>' : ''}
+            </div>
+            <div class="p-3 rounded-xl border ${useAgri ? 'bg-white border-gold-500 shadow-sm' : 'bg-white/60 border-gray-200'}">
+              <div class="font-extrabold text-damascus-900">2) احتساب الأرض الزراعية</div>
+              <div class="text-base font-black text-damascus-800 mt-1">${fmt(aTot)} م² إجمالي</div>
+              ${useAgri ? '<span class="inline-block mt-1 text-[10px] font-black bg-gold-400 text-damascus-950 px-2 py-0.5 rounded-full">✓ الأعلى - يُعتمد لصالحك</span>' : ''}
+            </div>
+          `;
+        }
+        if (useAgri) { mainArea = aM; garageArea = aG; techArea = aT; totalArea = aTot; }
+        else { mainArea = vM; garageArea = vG; techArea = vT; totalArea = vTot; garageLabel = 'ما يعادل مصف للسيارة'; }
+      } else if (calcState.catId === 'arasa') {
+        const cM = calcState.area * 0.28, cE = calcState.area * 0.10, cTot = cM + cE;
+        const aM = calcState.agriCompareArea * 0.57, aG = calcState.agriCompareArea * 0.15, aT = calcState.agriCompareArea * 0.05, aTot = aM + aG + aT;
+        const useAgri = calcState.agriCompareArea > 0 && aTot > cTot;
+
+        if (calcState.agriCompareArea > 0) {
+          higherBox.classList.remove('hidden');
+          higherContent.innerHTML = `
+            <div class="p-3 rounded-xl border ${!useAgri ? 'bg-white border-gold-500 shadow-sm' : 'bg-white/60 border-gray-200'}">
+              <div class="font-extrabold text-damascus-900">1) وفق ضابطة البناء (38%)</div>
+              <div class="text-base font-black text-damascus-800 mt-1">${fmt(cTot)} م² إجمالي</div>
+              ${!useAgri ? '<span class="inline-block mt-1 text-[10px] font-black bg-gold-400 text-damascus-950 px-2 py-0.5 rounded-full">✓ الأعلى - يُعتمد لصالحك</span>' : ''}
+            </div>
+            <div class="p-3 rounded-xl border ${useAgri ? 'bg-white border-gold-500 shadow-sm' : 'bg-white/60 border-gray-200'}">
+              <div class="font-extrabold text-damascus-900">2) كأرض زراعية (77%)</div>
+              <div class="text-base font-black text-damascus-800 mt-1">${fmt(aTot)} م² إجمالي</div>
+              ${useAgri ? '<span class="inline-block mt-1 text-[10px] font-black bg-gold-400 text-damascus-950 px-2 py-0.5 rounded-full">✓ الأعلى - يُعتمد لصالحك</span>' : ''}
+            </div>
+          `;
+        }
+        if (useAgri) { mainArea = aM; garageArea = aG; techArea = aT; totalArea = aTot; }
+        else { mainArea = cM; garageArea = cE; techArea = 0; totalArea = cTot; garageLabel = 'ما يعادل مصف سيارة + خدمات فنية'; showTechCard = false; }
+      } else {
+        mainArea = calcState.area * 0.57;
+        garageArea = calcState.area * 0.15;
+        techArea = calcState.area * 0.05;
+        totalArea = mainArea + garageArea + techArea;
+        if (calcState.catId === 'commercial') mainLabel = 'مساحة تجارية (إكساء كامل وعزل حراري)';
+        else if (calcState.catId === 'qaboun_ind') {
+          mainLabel = `مساحة ${calcState.qabounChoice === 'تجاري' ? 'تجارية' : 'سكنية'} (حسب رغبة المالك)`;
+          deliveryText = calcState.qabounChoice === 'تجاري' ? 'حتى نهاية السنة 8' : 'نهاية السنة 3 - 5';
+        }
+      }
+
+      document.getElementById('resMainTitle').textContent = mainLabel;
+      document.getElementById('resGarageTitle').textContent = garageLabel;
+      document.getElementById('resMainVal').textContent = `${fmt(mainArea)} م²`;
+      document.getElementById('resGarageVal').textContent = `${fmt(garageArea)} م²`;
+      document.getElementById('resTechVal').textContent = `${fmt(techArea)} م²`;
+      document.getElementById('resTotalVal').textContent = `${fmt(totalArea)} م²`;
+      document.getElementById('resTechCard').style.display = showTechCard ? 'flex' : 'none';
+
+      const penalty = mainArea * 2;
+      document.getElementById('delayPenaltyValue').textContent = `${fmt(penalty)} $ / شهرياً`;
+      document.getElementById('deliveryWindowBadge').textContent = deliveryText;
+
+      // تحديث المجسم المعماري الحي
+      document.getElementById('svgMainLabel').textContent = `${fmt(mainArea)} م²`;
+      const scaleY = Math.min(1.1, Math.max(0.84, 0.88 + Math.log10(Math.max(10, totalArea)) * 0.06));
+      const mainLayer = document.getElementById('svgMainLayer');
+      mainLayer.style.transform = `scaleY(${scaleY})`;
+      mainLayer.style.transformOrigin = '120px 145px';
+
+      // المقارنة مع خيار المقاول
+      const compareCard = document.getElementById('contractorCompareCard');
+      if (['residential', 'agricultural', 'harasta'].includes(calcState.catId)) {
+        compareCard.classList.remove('hidden');
+        const isAgri = calcState.catId !== 'residential';
+        const cRate = isAgri ? 0.54 : 0.45;
+        const cArea = calcState.area * cRate;
+        document.getElementById('compareSubtext').textContent = isAgri
+          ? 'مثال البيان الرسمي (4000م²): نصفها مرافق (2000م²) -> اقتطاع 70% وجائب (600م² بناء) -> 8 طوابق وسطياً (4800م²) -> 10% بنى تحتية (4320م²) -> 50% مقاول = 2160م² (54% فقط).'
+          : 'مثال البيان الرسمي (100م²): اقتطاع 10% حد أدنى بنى تحتية وأنفاق (90م²) -> اقتطاع 50% حد أدنى للمقاول = 45م² (45% فقط).';
+        document.getElementById('barCompaniesText').textContent = `${fmt(mainArea)} م² سكني (${fmt(totalArea)} م² إجمالي)`;
+        document.getElementById('barContractorText').textContent = `${fmt(cArea)} م² فقط (${cRate * 100}%)`;
+        document.getElementById('barContractorFill').style.width = `${cRate * 100}%`;
+        document.getElementById('compareDifferenceBadge').textContent = `الفارق لصالحك مع عرض الشركات: +${fmt(mainArea - cArea)} م² مساحة سكنية صافية إضافية، عدا ${fmt(garageArea)} م² مرآب و ${fmt(techArea)} م² طابق تقني وسرعة التنفيذ والمدينة المتكاملة.`;
+      } else {
+        compareCard.classList.add('hidden');
+      }
+
+      // تجهيز نص المشاركة
+      calcState.lastSummaryText = `ملخص حسبة مشروع بوابة دمشق (وفق بيان محافظة دمشق الرسمي):\n- الفئة: ${cat.title}\n- المساحة المدخلة: ${fmt(calcState.area)} م²\n- الحصة المستحقة (الحد الأدنى): ${fmt(totalArea)} م² إجمالي (${fmt(mainArea)} م² ${mainLabel.includes('تجارية') ? 'تجاري' : 'سكني'} + ${fmt(garageArea)} م² مرآب${showTechCard ? ` + ${fmt(techArea)} م² طابق تقني` : ''})\n- بدل التأخير الشهري عند التأخر: ${fmt(penalty)} دولار شهرياً.`;
+    }
+
+    // نسخ الملخص باستخدام document.execCommand('copy')
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = calcState.lastSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const toast = document.getElementById('toastMsg');
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 2800);
+      } catch (e) {}
+      document.body.removeChild(ta);
+    });
+
+    // ==================== 4. المستكشف المعماري والمناطق (الصفحة الثالثة) ====================
+    const LAYERS = {
+      residential: { short: 'الأبراج السكنية', badge: '57% مساحة صافية', title: 'الأبراج السكنية المعزولة حرارياً', desc: 'أبنية حديثة تُسلّم بإكساء كامل على المفتاح بجودة عالية تُلحظ فيها متطلبات العزل الحراري.', points: ['يبدأ التسليم في نهاية السنة الثالثة وينتهي بنهاية السنة الخامسة.', 'فتح باب التقسيط للراغبين بزيادة مساحتهم الطابقية والاكتتاب للأهالي.'] },
+      garage: { short: 'المرائب الطابقية', badge: '15% ملكية خاصة', title: 'المرائب الطابقية للمركبات', desc: 'يحصل المالك على 15م² مرآب طابقي عن كل 100م² منظم، يتملكه المالك وله حق التصرف به بالكامل.', points: ['تخفف الازدحام المروري وترفع القيمة العقارية للمنطقة.'] },
+      tech: { short: 'الطابق التقني', badge: '5% خدمات فنية', title: 'الطابق التقني للوازم البناء', desc: '5م² عن كل 100م² مخصصة للوازم الميكانيكية والكهربائية من شوديرات وتدفئة وغيرها.', points: ['تنظيم هندسي عصري يحافظ على جمالية الأبنية وسلامتها.'] },
+      services: { short: 'المرافق والخدمات', badge: 'مدينة متكاملة', title: 'المشيدات والخدمات العامة', desc: 'تترافق الأبنية مع كافة المرافق الأساسية لضمان عودة مستقرة وكريمة للأهالي.', points: ['مدارس، مشافٍ ومراكز صحية، مساجد، حدائق، ومؤسسات ودوائر خدمية عامة.', 'الحفاظ على المعالم الأثرية والتاريخية الموثقة والذاكرة المكانية للأهالي.'] },
+      infra: { short: 'الأنفاق والبنى التحتية', badge: 'عمق حتى 28 متراً', title: 'طبقة الأنفاق والبنى التحتية', desc: 'تشمل ردم الأنفاق (التي يصل عمق بعضها في جوبر إلى 28م) وتنفيذ الطرق والجسور والمياه والكهرباء والصرف والاتصالات.', points: ['كلفة البنى التحتية لكل هكتار: 1,200,000 دولار أمريكي.', 'تتحمل الشركات كامل هذه التكاليف بدلاً عن المالكين.'] },
+    };
+
+    function setActiveLayer(key) {
+      const l = LAYERS[key];
+      if (!l) return;
+      document.querySelectorAll('.city-layer').forEach((el) => el.classList.toggle('active-layer', el.dataset.layer === key));
+      document.getElementById('layerBadge').textContent = l.badge;
+      document.getElementById('layerTitle').textContent = l.title;
+      document.getElementById('layerDesc').textContent = l.desc;
+      document.getElementById('layerPoints').innerHTML = l.points.map((p) => `<li class="flex items-start gap-2"><span class="text-gold-700 font-black">❖</span><span>${p}</span></li>`).join('');
+      document.getElementById('layerPills').innerHTML = Object.keys(LAYERS).map((k) => `
+        <button type="button" onclick="setActiveLayer('${k}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold transition ${
+          k === key ? 'bg-damascus-900 text-gold-400 shadow-sm' : 'bg-parchment text-damascus-900 hover:bg-gold-200'
+        }">${LAYERS[k].short}</button>
+      `).join('');
+    }
+
+    const ZONES_DATA = [
+      { id: 'jobar', name: 'حي جوبر', stat: '304 هكتار | 364.8 مليون $ بنى تحتية', desc: 'تبلغ مساحة جوبر 304 هكتار، وتحتاج وحدها لـ 364,800,000 دولار كلفة بنى تحتية (1.2 مليون دولار لكل هكتار). كما توجد تحت الأبنية المدمرة طرق وأنفاق يصل عمق بعضها إلى 28 متراً تهدد السلامة الإنشائية.' },
+      { id: 'qaboun', name: 'القابون والقابون الصناعي', stat: 'تعويض الأسهم التنظيمية (سكني أو تجاري)', desc: 'تعرضت مساحات واسعة من القابون للهدم الكلي. ويُعوّض مالكو القابون الصناعي بناءً على الأسهم التنظيمية السابقة بـ 77م² لكل 100م² (57م² تجاري أو سكني حسب الرغبة + 15م² مرآب + 5م² تقني).' },
+      { id: 'babsharqi', name: 'شرقي باب شرقي', stat: 'منظّم منذ 22 عاماً دون إعمار', desc: 'مثال حي في البيان الرسمي على تعثر المخطط التنظيمي وحده لمدة 22 عاماً دون بنى تحتية. يُعوّض مالكوها بناءً على الأمتار الطابقية السابقة بـ 77م² سكني لكل 100م² منظم.' },
+      { id: 'harasta', name: 'شريط حرستا الغربي', stat: 'عرض ~400م | ضم لمدينة دمشق', desc: 'يشمل الشريط الغربي المحاذي للأتوستراد الدولي من عقدة ضاحية حرستا حتى عقدة البانوراما بعرض حوالي 400م، ويُعامل كالأرض الزراعية (77%) مع ضمّه إدارياً لمدينة دمشق حال تنفيذ المشروع.' },
+    ];
+
+    function selectZoneTab(id = 'jobar') {
+      document.getElementById('zoneSelectorTabs').innerHTML = ZONES_DATA.map((z) => `
+        <button type="button" onclick="selectZoneTab('${z.id}')" class="p-3.5 rounded-2xl border text-right transition ${
+          z.id === id ? 'bg-damascus-900 text-white border-damascus-900 shadow-md ring-2 ring-gold-400' : 'bg-alabaster text-damascus-900 border-gold-500/30 hover:bg-gold-100'
+        }">
+          <div class="font-extrabold text-sm">${z.name}</div>
+          <div class="text-[11px] mt-0.5 ${z.id === id ? 'text-gold-400' : 'text-oliveMuted'}">${z.stat}</div>
+        </button>
+      `).join('');
+      const z = ZONES_DATA.find((x) => x.id === id);
+      document.getElementById('zoneDetailPanel').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="font-regal text-2xl font-bold text-damascus-900">${z.name}</h3>
+          <span class="text-xs font-extrabold bg-gold-200 text-damascus-900 px-3 py-1 rounded-full">${z.stat}</span>
+        </div>
+        <p class="text-sm text-stoneInk leading-relaxed">${z.desc}</p>
+      `;
+    }
+
+    // ==================== 5. مقارنة الخيارات الأربعة (الصفحة الرابعة) ====================
+    const OPTIONS_DATA = [
+      { id: 'opt1', num: 'الخيار الأول', title: 'قدرة الحكومة السورية', badge: 'صعب التحقق حالياً', badgeColor: 'bg-rose-100 text-rose-800', points: ['تحتاج سوريا لأكثر من 350 مليار دولار لإعادة الإعمار وفق دراسات وتقارير الأمم المتحدة.', 'محدودية الموازنات والأوضاع الاقتصادية العالمية المؤثرة على المنطقة.', 'ضعف تبنّي الجهات الدولية المعنية المساندة في إعادة الإعمار.', 'عدم رغبة الحكومة السورية بالاقتراض المرهق أو المشروط.'] },
+      { id: 'opt2', num: 'الخيار الثاني', title: 'المخطط التنظيمي فقط', badge: 'عوائق مالية وزمنية وقانونية', badgeColor: 'bg-amber-100 text-amber-900', points: ['العامل الزمني: مثال شرقي باب شرقي نُظّمت منذ 22 عاماً وبقيت دون بنى تحتية أو إعمار.', 'العامل القانوني: تعثّر توافق المالكين بسبب الغائب والمفقود والورثة.', 'العامل المالي: يتحمل المالكون كلفة البنى التحتية والأنقاض على دفعتين (عند الترخيص وإذن السكن)، ومثال جوبر 304 هكتار × 1.2 مليون = 364.8 مليون دولار.', 'العامل الخدمي: انتظار موازنات الدولة لإنشاء المدارس والمشافي والحدائق لسنوات.'] },
+      { id: 'opt3', num: 'الخيار الثالث', title: 'ترميم الأهالي لمنازلهم', badge: 'غير متاح فنياً', badgeColor: 'bg-rose-100 text-rose-800', points: ['عدم قدرة الدولة على تنفيذ البنى التحتية لأسباب مالية وفنية.', 'وجود طرق وأنفاق تحت جوبر يصل عمق بعضها إلى 28 متراً تهدد السلامة الإنشائية (ومختصو جوبر يطالبون بمنع أذونات الترميم).', 'تعرض مساحات واسعة من القابون للهدم الكلي الذي لا يتماشى مع مبدأ الترميم.'] },
+      { id: 'opt4', num: 'الخيار الرابع', title: 'التطوير العقاري الثلاثي', badge: 'الأصلح والأخف ضرراً', badgeColor: 'bg-damascus-100 text-damascus-900', points: ['الأسرع زمنياً لعودة الأهالي وعدم استمرار تهجيرهم.', 'الأنسب في التمكّن من الحقوق ونفاذها دون تعثر بالعوائق القانونية.', 'الأقل كلفة على المالكين بإعفائهم من كلفة الإعمار والبنى التحتية وإيجارات التهجير.', 'مدينة متكاملة الخدمات تضاعف القيم العقارية وتحفظ النسيج الاجتماعي وتوفر مئات آلاف فرص العمل.'] },
+    ];
+
+    function selectOptionTab(id = 'opt4') {
+      document.getElementById('optionTabs').innerHTML = OPTIONS_DATA.map((o) => `
+        <button type="button" onclick="selectOptionTab('${o.id}')" class="p-4 rounded-2xl border text-right transition ${
+          o.id === id ? 'bg-damascus-900 text-white border-damascus-900 shadow-lg ring-2 ring-gold-400' : 'bg-white text-damascus-900 border-gold-500/30 hover:bg-gold-100/50'
+        }">
+          <div class="text-[11px] font-bold ${o.id === id ? 'text-gold-400' : 'text-gold-700'}">${o.num}</div>
+          <div class="font-extrabold text-sm sm:text-base mt-0.5">${o.title}</div>
+        </button>
+      `).join('');
+
+      const o = OPTIONS_DATA.find((x) => x.id === id);
+      document.getElementById('optionDetailCard').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-parchment">
+          <h2 class="font-regal text-2xl sm:text-3xl font-bold text-damascus-900">${o.num}: ${o.title}</h2>
+          <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-full ${o.badgeColor}">${o.badge}</span>
+        </div>
+        <ul class="space-y-3 text-sm sm:text-base text-stoneInk leading-relaxed">
+          ${o.points.map((pt) => `<li class="flex items-start gap-2.5"><span class="text-gold-700 font-black mt-0.5">❖</span><span>${pt}</span></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    // ==================== 6. التحالف والزمن والضمانات (الصفحة الخامسة) ====================
+    const ALLIANCE_TABS = [
+      { id: 'companies', label: 'التحالف الدولي' },
+      { id: 'timeline', label: 'الجدول الزمني' },
+      { id: 'budget', label: 'الكلفة وفرص العمل' },
+      { id: 'guarantees', label: 'الضمانات واللجان' },
+    ];
+
+    function selectAllianceTab(id = 'companies') {
+      document.getElementById('allianceSubTabs').innerHTML = ALLIANCE_TABS.map((t) => `
+        <button type="button" onclick="selectAllianceTab('${t.id}')" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border transition ${
+          t.id === id ? 'bg-damascus-900 text-gold-400 border-damascus-900 shadow' : 'bg-white text-damascus-900 border-gold-500/30 hover:bg-gold-100'
+        }">${t.label}</button>
+      `).join('');
+
+      const box = document.getElementById('allianceSubContent');
+      if (id === 'companies') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-alabaster border border-gold-500/30">
+              <div class="flex items-center justify-between mb-3"><span class="font-black text-lg text-damascus-900">ASSETS GROUP</span><span class="text-xs font-extrabold bg-damascus-900 text-gold-400 px-3 py-1 rounded-full">قطر</span></div>
+              <p class="text-sm text-stoneInk leading-relaxed">مجموعة قطرية رائدة في الاستثمار والتطوير العقاري، حضور عالمي في <strong>12 دولة</strong>، وتدير محفظة أصول تتجاوز <strong>15 مليار دولار أمريكي</strong>.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-alabaster border border-gold-500/30">
+              <div class="flex items-center justify-between mb-3"><span class="font-black text-lg text-damascus-900">HASSAN ALLAM</span><span class="text-xs font-extrabold bg-damascus-900 text-gold-400 px-3 py-1 rounded-full">مصر</span></div>
+              <p class="text-sm text-stoneInk leading-relaxed">تأسست عام <strong>1936</strong> بإرث 9 عقود في الإنشاءات والبنية التحتية، تضم أكثر من <strong>50 ألف موظف</strong> وحضور دولي في <strong>10 دول</strong>.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-alabaster border border-gold-500/30">
+              <div class="flex items-center justify-between mb-3"><span class="font-black text-lg text-damascus-900">FTG DEVELOPMENT</span><span class="text-xs font-extrabold bg-damascus-900 text-gold-400 px-3 py-1 rounded-full">تركيا</span></div>
+              <p class="text-sm text-stoneInk leading-relaxed">تنتمي لمجموعة FT بحضور في أكثر من <strong>20 دولة عبر 4 قارات</strong>، وطوّرت وجهات عالمية بارزة منها <strong>Rixos</strong> و <strong>The Land of Legends</strong>.</p>
+            </div>
+          </div>
+        `;
+      } else if (id === 'timeline') {
+        box.innerHTML = `
+          <p class="text-xs sm:text-sm text-oliveMuted mb-5">تُحتسب المدد اعتباراً من <strong>توقيع العقد وتسليم الأراضي للشركات</strong>:</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="p-4 rounded-2xl bg-alabaster border-t-4 border-damascus-700"><div class="text-xs font-bold text-gold-700">المرحلة 1</div><div class="font-black text-damascus-900 my-1">نهاية السنة 3</div><p class="text-xs text-oliveMuted">بدء تسليم الشقق السكنية للمالكين.</p></div>
+            <div class="p-4 rounded-2xl bg-alabaster border-t-4 border-damascus-800"><div class="text-xs font-bold text-gold-700">المرحلة 2</div><div class="font-black text-damascus-900 my-1">نهاية السنة 5</div><p class="text-xs text-oliveMuted">انتهاء تسليم كافة الشقق السكنية.</p></div>
+            <div class="p-4 rounded-2xl bg-alabaster border-t-4 border-gold-500"><div class="text-xs font-bold text-gold-700">المرحلة 3</div><div class="font-black text-damascus-900 my-1">نهاية السنة 8</div><p class="text-xs text-oliveMuted">انتهاء تسليم العقارات التجارية.</p></div>
+            <div class="p-4 rounded-2xl bg-damascus-900 text-white border-t-4 border-gold-400"><div class="text-xs font-bold text-gold-400">الإغلاق الكامل</div><div class="font-black my-1">8 - 10 سنوات</div><p class="text-xs text-white/80">إغلاق المشروع بالمرافق وحصة الشركات.</p></div>
+            <div class="p-4 rounded-2xl bg-parchment border-t-4 border-oliveMuted"><div class="text-xs font-bold text-damascus-800">استرداد الشركات</div><div class="font-black text-damascus-900 my-1">~20 عاماً</div><p class="text-xs text-oliveMuted">مدة استيفاء الشركات لأرباحها بالأحوال الطبيعية.</p></div>
+          </div>
+        `;
+      } else if (id === 'budget') {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-5 rounded-2xl bg-alabaster border border-gold-500/30">
+              <h3 class="font-regal text-2xl font-bold text-damascus-900 mb-2">كلفة المشروع: 26 مليار دولار</h3>
+              <p class="text-xs text-oliveMuted mb-3">تتعدى موازنة الجمهورية العربية السورية لما يزيد عن عامين متتاليين، وموزعة على 4 بنود:</p>
+              <ul class="space-y-2 text-xs sm:text-sm font-semibold text-damascus-900">
+                <li>❖ إزالة الأنقاض وردم الأنفاق وتنفيذ كامل البنى التحتية.</li>
+                <li>❖ الأبنية السكنية والتجارية للمالكين.</li>
+                <li>❖ المرافق والمشيدات العامة (مدارس، مساجد، مشافٍ، حدائق...).</li>
+                <li>❖ الأبنية السكنية والتجارية للشركات لاستعادة رأس مالها وأرباحها.</li>
+              </ul>
+            </div>
+            <div class="p-5 rounded-2xl bg-damascus-900 text-white border border-gold-400/30 space-y-4">
+              <h3 class="font-regal text-2xl font-bold text-gold-400">فرص العمل للأيدي العاملة والمقاولين</h3>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>السنة الأولى (في موقع المشروع)</span><span class="text-gold-400">+100,000 عامل</span></div>
+                <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden"><div class="bg-gold-400 h-full" style="width: 35%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1"><span>السنة الثانية (150 ألف بالموقع + 150 ألف خارجه)</span><span class="text-gold-400">300,000 عامل</span></div>
+                <div class="w-full h-3 bg-white/15 rounded-full overflow-hidden"><div class="bg-gold-400 h-full" style="width: 100%"></div></div>
+              </div>
+              <p class="text-xs text-white/80">لتأمين سلاسل التوريد وتشغيل المصانع والمنشآت وسد احتياجات الإعمار والبنى التحتية.</p>
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-stoneInk leading-relaxed">
+            <div class="p-4 rounded-2xl bg-alabaster border border-gold-500/30"><strong class="text-damascus-900 block mb-1">1. الضامن الرسمي:</strong>الدولة ممثلة بمحافظة دمشق ستكون الضامن لحقوق المالكين بعد موافقتهم وفق اشتراطات العقود.</div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-gold-500/30"><strong class="text-damascus-900 block mb-1">2. غرامة التأخر بالتسليم:</strong>2 دولار أمريكي شهرياً عن كل م² سكني أو تجاري تُدفع بالليرة السورية وفق سعر مصرف سوريا المركزي.</div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-gold-500/30"><strong class="text-damascus-900 block mb-1">3. التقسيط والاكتتاب والمعالم:</strong>فتح باب التقسيط لزيادة المساحة الطابقية والاكتتاب للأهالي، مع الالتزام بالحفاظ على المعالم الأثرية والذاكرة المكانية.</div>
+            <div class="p-4 rounded-2xl bg-alabaster border border-gold-500/30"><strong class="text-damascus-900 block mb-1">4. لجان التقدير والتخمين:</strong>تُشكّل من ممثلين عن الأهالي + خبراء تقييم عقاري من وزارة الإسكان + برئاسة قاضٍ عقاري من وزارة العدل لمراعاة القيمة والموقع قبل الهدم.</div>
+          </div>
+        `;
+      }
+    }
+
+    // ==================== 7. التساؤلات الحساسة (الصفحة السادسة) ====================
+    const FAQS = [
+      { q: 'هل أخذت الشركات حصة أكبر من حصص الأهالي؟', a: 'المشروع أضخم مشروع عمراني سوري بكلفة 26 مليار دولار في بلد ينشأ بعد حرب قاسية؛ وعامل الخطورة وحجم التمويل يحتم رفع أسهم الشركات التي تستوفي أرباحها خلال ~20 عاماً، خاصةً أنها تحملت كامل البنى التحتية والأنفاق والمرافق وأبنية المالكين.' },
+      { q: 'هل طلب حصة نصف مساحة المناطق العقارية من كامل المنطقة واقعي؟', a: 'أوضح البيان أنه طلب غير منطقي؛ فالمالك لا يتكلم إلا بما يملك من مساحة ولا يضع نفسه في موضع المسؤولية للدولة، فضلاً عن أن الشركات تحمّلت غالب الأحمال والتكاليف فلا يصح التساوي في النسب.' },
+      { q: 'هل طلب ارتفاعات طابقية أعلى يزيد نسبة المالكين عند التنفيذ مع مقاول؟', a: 'لا؛ لأن زيادة الارتفاعات الطابقية عمودياً تعني زيادة مساحات إضافية أفقياً للوجائب والمرافق العامة، فتبقى المساحات الطابقية الجديدة معادلة تقريباً لما قبل الزيادة.' },
+      { q: 'كيف تم تقدير المساحات المطلوبة وكيف ستُوزع النسب بعدالة؟', a: 'تم الاحتساب عبر إحصاء الرخص الممنوحة سابقاً والإحصاء الأولي للعقارات الزراعية والمخالفات، وبعد المخططات التفصيلية تُشكّل لجان تقدير وتخمين (أهالي + وزارة الإسكان + قاضٍ عقاري من وزارة العدل) لمراعاة القيمة والموقع قبل الهدم.' },
+    ];
+
+    function renderFaqs() {
+      document.getElementById('faqList').innerHTML = FAQS.map((f, i) => `
+        <div class="bg-white rounded-2xl border border-gold-500/30 overflow-hidden shadow-sm">
+          <button type="button" onclick="toggleFaq(${i})" class="w-full text-right px-5 py-4 flex items-center justify-between gap-3 font-extrabold text-sm sm:text-base text-damascus-900 hover:bg-alabaster transition">
+            <span>${f.q}</span>
+            <span id="faqIcon-${i}" class="text-gold-700 text-xl font-black transition-transform ${i === 0 ? 'rotate-45' : ''}">+</span>
+          </button>
+          <div id="faqBody-${i}" class="${i === 0 ? '' : 'hidden'} px-5 pb-4 pt-2 text-xs sm:text-sm text-stoneInk leading-relaxed border-t border-parchment">${f.a}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(i) {
+      const body = document.getElementById(`faqBody-${i}`);
+      const icon = document.getElementById(`faqIcon-${i}`);
+      body.classList.toggle('hidden');
+      icon.classList.toggle('rotate-45');
+    }
+
+    // ==================== التهيئة العامة ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPillars('a');
+      renderCategoryGrid();
+      renderCalcInputs();
+      calculateAndRender();
+      setActiveLayer('residential');
+      selectZoneTab('jobar');
+      selectOptionTab('opt4');
+      selectAllianceTab('companies');
+      renderFaqs();
+
+      // ربط نقر الطبقات في المستكشف
+      document.querySelectorAll('.city-layer').forEach((el) => {
+        el.addEventListener('click', () => setActiveLayer(el.dataset.layer));
+      });
+
+      // التبديل بين المعماري والـ Blueprint
+      const cityWrap = document.getElementById('cityCanvasWrap');
+      const btnArch = document.getElementById('btnArchView');
+      const btnBp = document.getElementById('btnBlueprintView');
+      btnArch.addEventListener('click', () => {
+        cityWrap.classList.remove('blueprint-mode');
+        btnArch.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-damascus-900 text-gold-400 shadow transition';
+        btnBp.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-damascus-900 hover:bg-white/60 transition';
+      });
+      btnBp.addEventListener('click', () => {
+        cityWrap.classList.add('blueprint-mode');
+        btnBp.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-900 text-sky-200 shadow transition';
+        btnArch.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold text-damascus-900 hover:bg-white/60 transition';
+      });
+
+      // نافذة المطور (عبد الرحمن عبود)
+      const devModal = document.getElementById('devModal');
+      document.getElementById('devBtn').addEventListener('click', () => devModal.classList.remove('hidden'));
+      document.getElementById('closeDevModal').addEventListener('click', () => devModal.classList.add('hidden'));
+      document.getElementById('closeDevModalBtn').addEventListener('click', () => devModal.classList.add('hidden'));
+      devModal.addEventListener('click', (e) => { if (e.target === devModal) devModal.classList.add('hidden'); });
+
+      // فتح الصفحة المحددة في الرابط أو الرئيسية
+      const initial = window.location.hash.replace('#', '') || 'home';
+      navigateTo(initial, false);
+    });
+  </script>
+</body>
+</html>
